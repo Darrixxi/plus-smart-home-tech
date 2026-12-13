@@ -125,3 +125,9 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Скомпилированные артефакты
+*.jar
+hub-router.jar
+**/hub-router.jar
+**/target/*.jar
