@@ -131,3 +131,7 @@ $RECYCLE.BIN/
 hub-router.jar
 **/hub-router.jar
 **/target/*.jar
+
+# Большие jar-файлы
+commerce/web-ui/web-ui.jar
+**/web-ui.jar
