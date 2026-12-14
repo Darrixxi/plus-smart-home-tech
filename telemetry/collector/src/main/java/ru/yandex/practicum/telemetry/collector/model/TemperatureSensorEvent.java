@@ -1,8 +1,6 @@
 package ru.yandex.practicum.telemetry.collector.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -14,14 +12,10 @@ import lombok.ToString;
 public class TemperatureSensorEvent extends SensorEvent {
 
     @Schema(description = "Уровень температуры по шкале Цельсия.")
-    @NotNull
-    @JsonProperty("temperature_c")
-    private Integer temperatureC;
+    private int temperatureC;
 
     @Schema(description = "Уровень температуры по шкале Фаренгейта.")
-    @NotNull
-    @JsonProperty("temperature_f")
-    private Integer temperatureF;
+    private int temperatureF;
 
     @Override
     public SensorEventType getType() {

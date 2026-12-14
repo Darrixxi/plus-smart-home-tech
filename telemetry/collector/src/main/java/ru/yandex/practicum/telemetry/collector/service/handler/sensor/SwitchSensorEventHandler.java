@@ -23,7 +23,7 @@ public class SwitchSensorEventHandler extends BaseSensorEventHandler<SwitchSenso
     protected SwitchSensorAvro mapToAvro(SensorEvent event) {
         SwitchSensorEvent e = (SwitchSensorEvent) event;
         return SwitchSensorAvro.newBuilder()
-                .setState(e.getState())
+                .setState(e.isState())
                 .build();
     }
 }

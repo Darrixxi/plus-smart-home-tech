@@ -1,8 +1,6 @@
 package ru.yandex.practicum.telemetry.collector.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -14,14 +12,10 @@ import lombok.ToString;
 public class LightSensorEvent extends SensorEvent {
 
     @Schema(description = "Качество связи.")
-    @NotNull
-    @JsonProperty("link_quality")
-    private Integer linkQuality;
+    private int linkQuality;
 
     @Schema(description = "Уровень освещенности.")
-    @NotNull
-    @JsonProperty("luminosity")
-    private Integer luminosity;
+    private int luminosity;
 
     @Override
     public SensorEventType getType() {
