@@ -1,5 +1,6 @@
 package ru.yandex.practicum.telemetry.collector.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -14,14 +15,17 @@ public class MotionSensorEvent extends SensorEvent {
 
     @Schema(description = "Качество связи.")
     @NotNull
+    @JsonProperty("link_quality")
     private Integer linkQuality;
 
-    @Schema(description = "Наличие/отсутствие движения.")
+    @Schema(description = "Наличие движения.")
     @NotNull
+    @JsonProperty("motion")
     private Boolean motion;
 
     @Schema(description = "Напряжение.")
     @NotNull
+    @JsonProperty("voltage")
     private Integer voltage;
 
     @Override
