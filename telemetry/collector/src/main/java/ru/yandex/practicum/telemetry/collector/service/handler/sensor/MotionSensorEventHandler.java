@@ -24,7 +24,7 @@ public class MotionSensorEventHandler extends BaseSensorEventHandler<MotionSenso
         MotionSensorEvent e = (MotionSensorEvent) event;
         return MotionSensorAvro.newBuilder()
                 .setLinkQuality(e.getLinkQuality())
-                .setMotion(e.getMotion())
+                .setMotion(e.isMotion()) // <-- ИЗМЕНЕНИЕ ЗДЕСЬ: isMotion() вместо getMotion()
                 .setVoltage(e.getVoltage())
                 .build();
     }
