@@ -22,7 +22,6 @@ public class KafkaEventProducer implements AutoCloseable {
 
     public KafkaEventProducer(KafkaConfig kafkaConfig) {
         this.topics = kafkaConfig.getProducer().getTopics();
-
         this.producer = new KafkaProducer<>(kafkaConfig.getProducer().getProperties());
     }
 
@@ -36,15 +35,24 @@ public class KafkaEventProducer implements AutoCloseable {
                 event
         );
 
-        log.trace("Сохраняю событие {} связанное с хабом {} в топик {}",
+        log.trace("Отправляю событие {} связанное с хабом {} в топик {}",
                 event.getClass().getSimpleName(), hubId, topic);
 
-        producer.send(record);
+        producer.send(record, (metadata, exception) -> {
+            if (exception != null) {
+                log.error("ОШИБКА при отправке события {} в топик {}: {}",
+                        event.getClass().getSimpleName(), topic, exception.getMessage(), exception);
+            } else {
+                log.debug("Событие успешно сохранено в топик {}, partition {}, offset {}",
+                        metadata.topic(), metadata.partition(), metadata.offset());
+            }
+        });
     }
 
     @Override
     public void close() {
         producer.flush();
         producer.close(Duration.ofSeconds(10));
+        log.info("KafkaProducer успешно закрыт");
     }
 }
