@@ -8,13 +8,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ru.yandex.practicum.telemetry.collector.model.HubEvent;
-import ru.yandex.practicum.telemetry.collector.model.HubEventType;
-import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
-import ru.yandex.practicum.telemetry.collector.model.SensorEventType;
+import ru.yandex.practicum.telemetry.collector.model.*;
 import ru.yandex.practicum.telemetry.collector.service.handler.HubEventHandler;
 import ru.yandex.practicum.telemetry.collector.service.handler.SensorEventHandler;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -25,16 +23,12 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping(path = "/events", consumes = MediaType.APPLICATION_JSON_VALUE)
 public class EventController {
-
     private final Map<SensorEventType, SensorEventHandler> sensorEventHandlers;
     private final Map<HubEventType, HubEventHandler> hubEventHandlers;
 
-    public EventController(Map<String, SensorEventHandler> sensorEventHandlers, Set<HubEventHandler> hubEventHandlers) {
-        this.sensorEventHandlers = sensorEventHandlers.entrySet().stream()
-                .collect(Collectors.toMap(
-                        entry -> entry.getValue().getMessageType(),
-                        Map.Entry::getValue
-                ));
+    public EventController(List<SensorEventHandler> sensorEventHandlers, Set<HubEventHandler> hubEventHandlers) {
+        this.sensorEventHandlers = sensorEventHandlers.stream()
+                .collect(Collectors.toMap(SensorEventHandler::getMessageType, Function.identity()));
         this.hubEventHandlers = hubEventHandlers.stream()
                 .collect(Collectors.toMap(HubEventHandler::getMessageType, Function.identity()));
     }
@@ -51,6 +45,9 @@ public class EventController {
     @PostMapping("/hubs")
     public void collectHubEvent(@RequestBody @Valid HubEvent request) {
         log.info("json: {}", request.toString());
+        if (request.getType() == HubEventType.DEVICE_ADDED) {
+            DeviceAddedEvent deviceAddedEvent = (DeviceAddedEvent) request;
+        }
         HubEventHandler hubEventHandler = hubEventHandlers.get(request.getType());
         if (hubEventHandler == null) {
             throw new IllegalArgumentException("Не могу найти обработчик для события " + request.getType());

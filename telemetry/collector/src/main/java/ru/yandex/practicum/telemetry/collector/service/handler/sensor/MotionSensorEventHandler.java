@@ -1,15 +1,14 @@
 package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import ru.yandex.practicum.kafka.telemetry.event.MotionSensorAvro;
 import ru.yandex.practicum.telemetry.collector.model.MotionSensorEvent;
 import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
 import ru.yandex.practicum.telemetry.collector.model.SensorEventType;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 
-@Component(value = "MOTION_SENSOR_EVENT")
+@Service
 public class MotionSensorEventHandler extends BaseSensorEventHandler<MotionSensorAvro> {
-
     public MotionSensorEventHandler(KafkaEventProducer producer) {
         super(producer);
     }
@@ -21,11 +20,11 @@ public class MotionSensorEventHandler extends BaseSensorEventHandler<MotionSenso
 
     @Override
     protected MotionSensorAvro mapToAvro(SensorEvent event) {
-        MotionSensorEvent e = (MotionSensorEvent) event;
+        MotionSensorEvent payload = (MotionSensorEvent) event;
         return MotionSensorAvro.newBuilder()
-                .setLinkQuality(e.getLinkQuality())
-                .setMotion(e.isMotion()) // <-- ИЗМЕНЕНИЕ ЗДЕСЬ: isMotion() вместо getMotion()
-                .setVoltage(e.getVoltage())
+                .setLinkQuality(payload.getLinkQuality())
+                .setVoltage(payload.getVoltage())
+                .setMotion(payload.isMotion())
                 .build();
     }
 }

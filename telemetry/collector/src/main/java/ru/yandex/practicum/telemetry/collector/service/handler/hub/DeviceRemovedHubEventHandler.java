@@ -7,7 +7,7 @@ import ru.yandex.practicum.telemetry.collector.model.HubEvent;
 import ru.yandex.practicum.telemetry.collector.model.HubEventType;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 
-@Component(value = "DEVICE_REMOVED")
+@Component
 public class DeviceRemovedHubEventHandler extends BaseHubEventHandler<DeviceRemovedEventAvro> {
 
     public DeviceRemovedHubEventHandler(KafkaEventProducer producer) {

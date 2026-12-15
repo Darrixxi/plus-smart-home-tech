@@ -1,22 +1,19 @@
 package ru.yandex.practicum.telemetry.collector.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import jakarta.annotation.Nullable;
+import lombok.Data;
 
-@Getter
-@Setter
-@ToString
+@Data
 @Schema(description = "Представляет действие, которое должно быть выполнено устройством.")
 public class DeviceAction {
 
     @Schema(description = "Идентификатор датчика, связанного с действием.")
     private String sensorId;
 
-    @Schema(description = "Тип действия.")
+    @Schema(description = "Тип действия, которое должно быть выполнено.")
     private ActionType type;
 
     @Schema(description = "Необязательное значение, связанное с действием.")
-    private Integer value;
+    private @Nullable Integer value;
 }

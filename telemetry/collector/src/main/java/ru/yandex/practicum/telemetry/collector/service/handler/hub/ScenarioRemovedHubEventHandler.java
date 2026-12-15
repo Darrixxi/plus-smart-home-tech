@@ -7,7 +7,7 @@ import ru.yandex.practicum.telemetry.collector.model.HubEventType;
 import ru.yandex.practicum.telemetry.collector.model.ScenarioRemovedEvent;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 
-@Component(value = "SCENARIO_REMOVED")
+@Component
 public class ScenarioRemovedHubEventHandler extends BaseHubEventHandler<ScenarioRemovedEventAvro> {
 
     public ScenarioRemovedHubEventHandler(KafkaEventProducer producer) {

@@ -1,13 +1,13 @@
 package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import ru.yandex.practicum.kafka.telemetry.event.TemperatureSensorAvro;
 import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
 import ru.yandex.practicum.telemetry.collector.model.SensorEventType;
 import ru.yandex.practicum.telemetry.collector.model.TemperatureSensorEvent;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 
-@Component(value = "TEMPERATURE_SENSOR_EVENT")
+@Service
 public class TemperatureSensorEventHandler extends BaseSensorEventHandler<TemperatureSensorAvro> {
 
     public TemperatureSensorEventHandler(KafkaEventProducer producer) {
@@ -23,9 +23,6 @@ public class TemperatureSensorEventHandler extends BaseSensorEventHandler<Temper
     protected TemperatureSensorAvro mapToAvro(SensorEvent event) {
         TemperatureSensorEvent e = (TemperatureSensorEvent) event;
         return TemperatureSensorAvro.newBuilder()
-                .setId(e.getId())
-                .setHubId(e.getHubId())
-                .setTimestamp(e.getTimestamp())
                 .setTemperatureC(e.getTemperatureC())
                 .setTemperatureF(e.getTemperatureF())
                 .build();

@@ -1,13 +1,11 @@
 package ru.yandex.practicum.telemetry.collector;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import ru.yandex.practicum.telemetry.Loggable;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
-@Slf4j
 @SpringBootApplication
-@Loggable
+@ConfigurationPropertiesScan
 public class Collector {
     public static void main(String[] args) {
         SpringApplication.run(Collector.class, args);

@@ -17,7 +17,8 @@ import java.time.Instant;
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.EXISTING_PROPERTY,
-        property = "type"
+        property = "type",
+        defaultImpl = SensorEventType.class
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = ClimateSensorEvent.class, name = "CLIMATE_SENSOR_EVENT"),
@@ -26,7 +27,7 @@ import java.time.Instant;
         @JsonSubTypes.Type(value = SwitchSensorEvent.class, name = "SWITCH_SENSOR_EVENT"),
         @JsonSubTypes.Type(value = TemperatureSensorEvent.class, name = "TEMPERATURE_SENSOR_EVENT")
 })
-@Schema(description = "Абстрактный класс для представления событий датчиков. Используется для различных типов событий",
+@Schema(description = "Абстрактный класс для представления событий датчиков. Используется для различных типов событий.",
         subTypes = {
                 ClimateSensorEvent.class, LightSensorEvent.class,
                 MotionSensorEvent.class, SwitchSensorEvent.class,
@@ -39,13 +40,13 @@ public abstract class SensorEvent {
     private String id;
 
     @Schema(description = "Идентификатор хаба, связанный с событием.")
-    @NotBlank
+    @NotNull
     private String hubId;
 
     @Schema(description = "Временная метка события. По умолчанию устанавливается текущее время.")
     private Instant timestamp = Instant.now();
 
-    @Schema(description = "Тип события датчика.")
     @NotNull
+    @Schema(description = "Тип события, который определяет конкретный тип события датчика.")
     public abstract SensorEventType getType();
 }

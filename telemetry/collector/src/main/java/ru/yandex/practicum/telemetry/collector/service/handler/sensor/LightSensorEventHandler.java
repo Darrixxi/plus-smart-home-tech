@@ -1,15 +1,14 @@
 package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import ru.yandex.practicum.kafka.telemetry.event.LightSensorAvro;
 import ru.yandex.practicum.telemetry.collector.model.LightSensorEvent;
 import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
 import ru.yandex.practicum.telemetry.collector.model.SensorEventType;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 
-@Component(value = "LIGHT_SENSOR_EVENT")
+@Service
 public class LightSensorEventHandler extends BaseSensorEventHandler<LightSensorAvro> {
-
     public LightSensorEventHandler(KafkaEventProducer producer) {
         super(producer);
     }

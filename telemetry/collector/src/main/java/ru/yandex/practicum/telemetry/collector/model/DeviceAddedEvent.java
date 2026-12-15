@@ -11,6 +11,7 @@ import lombok.ToString;
 @Setter
 @ToString(callSuper = true)
 @Schema(description = "Событие, сигнализирующее о добавлении нового устройства в систему.")
+@NotNull
 public class DeviceAddedEvent extends HubEvent {
 
     @Schema(description = "Идентификатор добавленного устройства.")
@@ -22,6 +23,7 @@ public class DeviceAddedEvent extends HubEvent {
     private DeviceType deviceType;
 
     @Override
+    @Schema(description = "Тип события добавления устройства.")
     public HubEventType getType() {
         return HubEventType.DEVICE_ADDED;
     }

@@ -4,7 +4,7 @@ import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
 import ru.yandex.practicum.telemetry.collector.model.SensorEventType;
 
 public interface SensorEventHandler {
-    void handle(SensorEvent event);
-
     SensorEventType getMessageType();
+
+    void handle(SensorEvent event);
 }

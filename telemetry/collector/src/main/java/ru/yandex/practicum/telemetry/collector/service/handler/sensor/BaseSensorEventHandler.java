@@ -1,18 +1,20 @@
 package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.specific.SpecificRecordBase;
 import ru.yandex.practicum.kafka.telemetry.event.SensorEventAvro;
 import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 import ru.yandex.practicum.telemetry.collector.service.handler.SensorEventHandler;
 
+import static ru.yandex.practicum.telemetry.collector.configuration.KafkaConfig.TopicType.SENSORS_EVENTS;
+
+@Slf4j
+@RequiredArgsConstructor
 public abstract class BaseSensorEventHandler<T extends SpecificRecordBase> implements SensorEventHandler {
 
     protected final KafkaEventProducer producer;
-
-    protected BaseSensorEventHandler(KafkaEventProducer producer) {
-        this.producer = producer;
-    }
 
     protected abstract T mapToAvro(SensorEvent event);
 
@@ -31,6 +33,6 @@ public abstract class BaseSensorEventHandler<T extends SpecificRecordBase> imple
                 .setPayload(payload)
                 .build();
 
-        producer.send(eventAvro, event.getHubId(), event.getTimestamp(), KafkaEventProducer.SENSORS_EVENTS);
+        producer.send(eventAvro, event.getHubId(), event.getTimestamp(), SENSORS_EVENTS);
     }
 }
