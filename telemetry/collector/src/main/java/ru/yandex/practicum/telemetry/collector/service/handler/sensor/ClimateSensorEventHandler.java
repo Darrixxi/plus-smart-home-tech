@@ -22,9 +22,9 @@ public class ClimateSensorEventHandler extends BaseSensorEventHandler<ClimateSen
     protected ClimateSensorAvro mapToAvro(SensorEventProto event) {
         ClimateSensorProto payload = event.getClimateSensor();
         return ClimateSensorAvro.newBuilder()
-                .setCo2Level(payload.getCo2Level())
-                .setHumidity(payload.getHumidity())
-                .setTemperatureC(payload.getTemperatureC())
+                .setTemperatureC(payload.getTemperatureC()) // 1-е поле схемы
+                .setHumidity(payload.getHumidity())         // 2-е поле схемы
+                .setCo2Level(payload.getCo2Level())         // 3-е поле схемы
                 .build();
     }
 }
