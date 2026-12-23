@@ -12,7 +12,7 @@ logging:
 
 grpc:
   server:
-    port: 59091
+    port: 60500
     reflection-service-enabled: true
 
 collector:
