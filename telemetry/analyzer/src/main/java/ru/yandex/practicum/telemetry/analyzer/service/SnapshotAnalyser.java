@@ -38,6 +38,10 @@ public class SnapshotAnalyser {
     }
 
     private boolean isConditionsMatchSnapshot(SensorsSnapshotAvro snapshot, Map<String, Condition> conditions) {
+        if (conditions == null || conditions.isEmpty()) {
+            return false;
+        }
+
         return conditions.entrySet().stream()
                 .allMatch(conditionEntry -> checkCondition(conditionEntry.getKey(), conditionEntry.getValue(), snapshot));
     }

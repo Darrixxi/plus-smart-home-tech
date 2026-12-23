@@ -50,15 +50,22 @@ public class HubEventProcessor implements Runnable {
                 ConsumerRecords<String, HubEventAvro> records = consumer.poll(pollTimeout);
                 if (!records.isEmpty()) {
                     for (ConsumerRecord<String, HubEventAvro> record : records) {
-                        processEvent(record.value());
+                        try {
+                            processEvent(record.value());
+                        } catch (Exception e) {
+                            log.error("Ошибка при обработке события от хаба. Ключ: {}, Офсет: {}, Partition: {}",
+                                    record.key(), record.offset(), record.partition(), e);
+                        }
                     }
                     consumer.commitSync();
                 }
             }
         } catch (WakeupException e) {
+            log.info("Получен сигнал Wakeup, корректно завершаем работу консьюмера хабов.");
         } catch (Exception e) {
             log.error("Ошибка во время обработки событий от хабов", e);
         } finally {
+            log.info("Закрываем консьюмер событий от хабов");
             consumer.close();
         }
     }
@@ -75,7 +82,7 @@ public class HubEventProcessor implements Runnable {
     }
 
     private void processEvent(String hubId, DeviceAddedEventAvro event) {
-        Optional<Sensor> maybeAdded = sensorService.findByIdAndHubId(hubId, event.getId());
+        Optional<Sensor> maybeAdded = sensorService.findByIdAndHubId(event.getId(), hubId);
         if (maybeAdded.isPresent()) {
             log.info("Устройство с id [{}] уже зарегистрировано в хабе [{}]", event.getId(), hubId);
             return;
