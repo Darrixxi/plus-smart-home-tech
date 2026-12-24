@@ -127,7 +127,6 @@ $RECYCLE.BIN/
 *.lnk
 
 # Скомпилированные артефакты
-*.jar
 hub-router.jar
 **/hub-router.jar
 **/target/*.jar

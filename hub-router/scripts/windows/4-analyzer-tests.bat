@@ -23,7 +23,9 @@ java -jar "%JAR_PATH%" ^
   --hub-router.execution.output.info-enabled=true ^
   --hub-router.execution.output.trace-enabled=true ^
   --hub-router.execution.output.console=true ^
-  --hub-router.skip-summary-on-startup=false
+  --hub-router.skip-summary-on-startup=false ^
+  --hub-router.execution.collector.port=60500 ^
+  --grpc.server.port=59500
 
 echo.
 echo  Тест завершён. Проверьте результаты в консоли выше.
