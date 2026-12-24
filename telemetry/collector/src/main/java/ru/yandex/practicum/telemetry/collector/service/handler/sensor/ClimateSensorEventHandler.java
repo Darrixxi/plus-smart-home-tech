@@ -1,13 +1,12 @@
 package ru.yandex.practicum.telemetry.collector.service.handler.sensor;
 
 import org.springframework.stereotype.Component;
+import ru.yandex.practicum.grpc.telemetry.event.ClimateSensorProto;
+import ru.yandex.practicum.grpc.telemetry.event.SensorEventProto;
 import ru.yandex.practicum.kafka.telemetry.event.ClimateSensorAvro;
-import ru.yandex.practicum.telemetry.collector.model.ClimateSensorEvent;
-import ru.yandex.practicum.telemetry.collector.model.SensorEvent;
-import ru.yandex.practicum.telemetry.collector.model.SensorEventType;
 import ru.yandex.practicum.telemetry.collector.service.KafkaEventProducer;
 
-@Component(value = "CLIMATE_SENSOR_EVENT")
+@Component
 public class ClimateSensorEventHandler extends BaseSensorEventHandler<ClimateSensorAvro> {
 
     public ClimateSensorEventHandler(KafkaEventProducer producer) {
@@ -15,17 +14,17 @@ public class ClimateSensorEventHandler extends BaseSensorEventHandler<ClimateSen
     }
 
     @Override
-    public SensorEventType getMessageType() {
-        return SensorEventType.CLIMATE_SENSOR_EVENT;
+    public SensorEventProto.PayloadCase getMessageType() {
+        return SensorEventProto.PayloadCase.CLIMATE_SENSOR;
     }
 
     @Override
-    protected ClimateSensorAvro mapToAvro(SensorEvent event) {
-        ClimateSensorEvent e = (ClimateSensorEvent) event;
+    protected ClimateSensorAvro mapToAvro(SensorEventProto event) {
+        ClimateSensorProto payload = event.getClimateSensor();
         return ClimateSensorAvro.newBuilder()
-                .setCo2Level(e.getCo2Level())
-                .setHumidity(e.getHumidity())
-                .setTemperatureC(e.getTemperatureC())
+                .setTemperatureC(payload.getTemperatureC()) // 1-е поле схемы
+                .setHumidity(payload.getHumidity())         // 2-е поле схемы
+                .setCo2Level(payload.getCo2Level())         // 3-е поле схемы
                 .build();
     }
 }

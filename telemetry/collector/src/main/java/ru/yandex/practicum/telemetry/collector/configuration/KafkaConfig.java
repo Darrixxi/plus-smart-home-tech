@@ -9,9 +9,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Properties;
 
-@Getter
-@Setter
-@ToString
+@Getter @Setter @ToString
 @ConfigurationProperties("collector.kafka")
 public class KafkaConfig {
     private ProducerConfig producer;
@@ -34,7 +32,7 @@ public class KafkaConfig {
 
         public static TopicType from(String type) {
             for (TopicType value : values()) {
-                if (value.name().equalsIgnoreCase(type.replace("-", "_"))) {
+                if(value.name().equalsIgnoreCase(type.replace("-", "_"))) {
                     return value;
                 }
             }
